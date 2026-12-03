@@ -26,7 +26,7 @@ export default function Header() {
       <div className="flex flex-col items-center pt-6 pb-3 text-center">
         <div className="h-48 w-56 overflow-hidden rounded-[48%] border-2 border-[#85c1e9] bg-[#fffdf5] shadow-[4px_4px_0_#f8bbd0]">
           <img
-            src="/queen%20copy.jpg"
+            src="./queen.jpg"
             alt="Escudo de Queen de la portada de A Night At The Opera"
             className="h-auto w-full"
           />
