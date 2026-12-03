@@ -1,0 +1,245 @@
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Alex+Brush&family=Great+Vibes&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* ---- Ventana retro pastel (Win98 recoloreada) ---- */
+  .win-raised {
+    background: #faf8f5;
+    color: #002266;
+    border: 3px outset #f8bbd0;
+    box-shadow: inset -1px -1px #e39ec0, inset 1px 1px #fff, inset -2px -2px #f0b8d0, inset 2px 2px #fffdf5;
+  }
+
+  .win-sunken {
+    border: 3px inset #f8bbd0;
+    box-shadow: inset -1px -1px #fff, inset 1px 1px #d9a3c0, inset -2px -2px #fbe4ee, inset 2px 2px #7fa8d0;
+  }
+
+  .win-titlebar {
+    background: linear-gradient(90deg, #f48fb1, #85c1e9);
+    color: #4a1d40;
+  }
+
+  .win-btn {
+    background: #fff59d;
+    color: #002266;
+    border: 2px outset #f48fb1;
+    padding: 3px 12px;
+    font-size: 12px;
+    box-shadow: inset -1px -1px #d9a3c0, inset 1px 1px #fffef0, inset -2px -2px #f0b8d0, inset 2px 2px #fffdf5;
+    transition: none;
+  }
+
+  .win-btn:hover:not(:disabled) {
+    background: #fff9c4;
+  }
+
+  .win-btn:active:not(:disabled) {
+    box-shadow: inset 1px 1px #7fa8d0, inset -1px -1px #fff, inset 2px 2px #d9a3c0, inset -2px -2px #fbe4ee;
+    padding-top: 4px;
+    padding-left: 13px;
+  }
+
+  .win-btn:disabled {
+    color: #c9a3b8;
+    text-shadow: 1px 1px #fff;
+  }
+
+  .win-btn:focus-visible {
+    outline: 1px dotted #002266;
+    outline-offset: -5px;
+  }
+
+  /* ---- Contenedor central 850px con doble borde pastel ---- */
+  .main-box {
+    background: #faf8f5;
+    border: 4px double #f48fb1;
+    outline: 2px dashed #85c1e9;
+    outline-offset: 4px;
+    box-shadow: 6px 6px 0 #2874A6;
+  }
+
+  .captcha-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4px;
+  }
+
+  .captcha-cell {
+    aspect-ratio: 1;
+    cursor: pointer;
+    border: 2px solid #85c1e9;
+    background: #fdf3f7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .captcha-cell.selected {
+    border-color: #f48fb1;
+    background: #fde7f0;
+    box-shadow: 3px 3px 0 #2874A6;
+  }
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: Verdana, Tahoma, 'Comic Sans MS', 'Segoe UI', sans-serif;
+  color: #002266;
+  background-color: #fadadd;
+  background-image:
+    radial-gradient(circle at 10px 10px, #fff9c4 2px, transparent 2px),
+    radial-gradient(circle at 30px 30px, #fff 2px, transparent 2px),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.6) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.6) 75%);
+  background-size: 40px 40px, 40px 40px, 20px 20px;
+}
+
+/* Tipografía caligráfica tipo portada del álbum */
+.font-script {
+  font-family: 'Pinyon Script', 'Great Vibes', cursive;
+}
+
+.font-brush,
+.font-display {
+  font-family: Verdana, Tahoma, 'Comic Sans MS', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ---- Scrollbars pastel ---- */
+::-webkit-scrollbar {
+  width: 16px;
+  height: 16px;
+}
+
+::-webkit-scrollbar-track {
+  background: repeating-conic-gradient(#fadadd 0 25%, #fff9c4 0 50%) 0 0 / 2px 2px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #f8bbd0;
+  box-shadow: inset -1px -1px #d9a3c0, inset 1px 1px #fff, inset -2px -2px #f0b8d0, inset 2px 2px #fffdf5;
+}
+
+::-webkit-scrollbar-button {
+  display: block;
+  height: 16px;
+  width: 16px;
+  background: #fff59d;
+  box-shadow: inset -1px -1px #d9a3c0, inset 1px 1px #fff, inset -2px -2px #f0b8d0, inset 2px 2px #fffdf5;
+}
+
+/* ---- Animaciones ---- */
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee-scroll 18s linear infinite;
+}
+
+.animate-marquee-slow {
+  animation: marquee-scroll 30s linear infinite;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+.animate-shake {
+  animation: shake 0.45s ease-in-out;
+}
+
+@keyframes pastel-cycle {
+  0% { color: #f48fb1; }
+  33% { color: #5dade2; }
+  66% { color: #f0a830; }
+  100% { color: #f48fb1; }
+}
+
+.animate-pastel-text {
+  animation: pastel-cycle 3s linear infinite;
+}
+
+@keyframes wobble {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+
+.animate-wobble {
+  animation: wobble 0.4s ease-in-out infinite;
+}
+
+@keyframes flash-bg {
+  0%, 100% { background: #fff9c4; }
+  50% { background: #f8bbd0; }
+}
+
+.animate-flash-bg {
+  animation: flash-bg 0.3s steps(1) infinite;
+}
+
+@keyframes year-flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.animate-year-flicker {
+  animation: year-flicker 0.8s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+.animate-blink {
+  animation: blink 1s steps(1) infinite;
+}
+
+/* Slider ingobernable del calendario */
+input.chaos-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  background: #fff9c4;
+  border: 2px solid #85c1e9;
+  outline: none;
+}
+
+input.chaos-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  background: #f48fb1;
+  border: 3px outset #fbe4ee;
+  cursor: grab;
+}
+
+input.chaos-slider::-moz-range-thumb {
+  width: 28px;
+  height: 28px;
+  background: #f48fb1;
+  border: 3px outset #fbe4ee;
+  cursor: grab;
+  border-radius: 0;
+}
